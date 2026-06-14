@@ -1,0 +1,4 @@
+1.0.0  2026-06-14
+  * Initial release — extracted from weewx-clearskies-realtime repo.
+  * Relays loop packets from weewx engine to Unix socket.
+  * Clear Skies API connects as a client via DirectAdapter.
