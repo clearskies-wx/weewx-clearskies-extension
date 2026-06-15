@@ -1,3 +1,18 @@
+1.1.0  2026-06-14
+  * Security hardening: wrap on_new_loop_packet in top-level try/except —
+    no exception can crash the weewx engine.
+  * Security hardening: graceful degradation on socket startup failure —
+    weewx starts normally even if the relay socket cannot be created.
+  * Set socket file permissions to 0660 after bind (was inheriting umask).
+  * Set socket directory permissions to 0770 on creation and enforcement.
+  * Set socket group ownership via os.chown (default group: weewx, per ADR-061).
+  * Enforce max_clients connection limit in accept loop (default 8).
+  * Join accept thread on shutdown with 5-second timeout.
+  * Handle unexpected exceptions in accept loop — thread no longer dies silently.
+  * Change default socket_group from "clearskies" to "weewx" (ADR-061 alignment).
+  * Add max_clients and socket_group to install.py config stanza (commented out).
+  * Remove unused `import stat`.
+
 1.0.0  2026-06-14
   * Initial release — extracted from weewx-clearskies-realtime repo.
   * Relays loop packets from weewx engine to Unix socket.
